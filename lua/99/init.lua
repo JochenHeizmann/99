@@ -256,6 +256,7 @@ local function capture_prompt(cb, name, context, opts, capture_content)
     end,
     on_load = function()
       Extensions.setup_buffer(_99_state)
+      vim.cmd("startinsert")
     end,
     rules = _99_state.rules,
   })
