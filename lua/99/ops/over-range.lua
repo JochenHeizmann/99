@@ -44,7 +44,8 @@ local function over_range(context, opts)
     bottom_status:stop()
   end)
 
-  local system_cmd = context._99.prompts.prompts.visual_selection(range)
+  local system_cmd =
+    context._99.prompts.prompts.visual_selection(range, context.model)
   local prompt, refs = make_prompt(context, system_cmd, opts)
 
   context:add_prompt_content(prompt)

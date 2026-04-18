@@ -38,7 +38,7 @@ local function vibe(context, opts)
   logger:debug("vibe", "with opts", opts.additional_prompt)
 
   local prompt, refs =
-    make_prompt(context, context._99.prompts.prompts.vibe(), opts)
+    make_prompt(context, context._99.prompts.prompts.vibe(context.model), opts)
 
   context:add_prompt_content(prompt)
   context:add_references(refs)

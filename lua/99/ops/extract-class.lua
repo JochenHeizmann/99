@@ -116,7 +116,8 @@ local function extract_class(context)
     filepath,
     line_text,
     line_num,
-    file_contents
+    file_contents,
+    context.model
   )
 
   context:add_prompt_content(prompt)
