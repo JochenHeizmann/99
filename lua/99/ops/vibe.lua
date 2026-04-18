@@ -1,6 +1,7 @@
 local make_prompt = require("99.ops.make-prompt")
 local CleanUp = require("99.ops.clean-up")
 local QFixHelpers = require("99.ops.qfix-helpers")
+local AutoImports = require("99.auto-imports")
 
 local make_observer = CleanUp.make_observer
 
@@ -41,6 +42,21 @@ local function vibe(context, opts)
 
   context:add_prompt_content(prompt)
   context:add_references(refs)
+
+  local region =
+    AutoImports.detect(context.full_path, context._99.auto_import_marker)
+  if region then
+    logger:debug(
+      "auto-import region detected",
+      "file",
+      region.file_path,
+      "lines",
+      region.start_line .. "-" .. region.end_line
+    )
+    context:add_prompt_content(
+      context._99.prompts.prompts.auto_import(region)
+    )
+  end
 
   --- TODO: part of the context request clean up there needs to be a refactoring of
   --- make observer... it really should just be within the context observer creation.

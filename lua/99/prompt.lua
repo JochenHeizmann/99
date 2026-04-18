@@ -21,9 +21,9 @@ local filetype_map = {
 }
 
 -- luacheck: ignore
---- @alias _99.Prompt.Data _99.Prompt.Data.Search | _99.Prompt.Data.Tutorial | _99.Prompt.Data.Visual | _99.Prompt.Data.Vibe
---- @alias _99.Prompt.Operation "visual" | "tutorial" | "search" | "vibe"
---- @alias _99.Prompt.QFixOperation "search" | "vibe"
+--- @alias _99.Prompt.Data _99.Prompt.Data.Search | _99.Prompt.Data.Tutorial | _99.Prompt.Data.Visual | _99.Prompt.Data.Vibe | _99.Prompt.Data.ExtractClass
+--- @alias _99.Prompt.Operation "visual" | "tutorial" | "search" | "vibe" | "extract_class"
+--- @alias _99.Prompt.QFixOperation "search" | "vibe" | "extract_class"
 --- @alias _99.Prompt.EndingState "failed" | "success" | "cancelled"
 --- @alias _99.Prompt.State "ready" | "requesting" | _99.Prompt.EndingState
 --- @alias _99.Prompt.Cleanup fun(): nil
@@ -46,6 +46,12 @@ local filetype_map = {
 --- @field buffer number
 --- @field file_type string
 --- @field range _99.Range
+
+--- @class _99.Prompt.Data.ExtractClass
+--- @field type "extract_class"
+--- @field response string
+--- @field qfix_items _99.Search.Result[]
+--- @field created_file string?  absolute path of newly-created class file, if any
 
 --- @class _99.Prompt.Data.Tutorial
 --- @field type "tutorial"
@@ -135,6 +141,25 @@ function Prompt:serialize()
     data = self.data,
     user_prompt = self.user_prompt,
   }
+end
+
+--- @param _99 _99.State
+--- @return _99.Prompt
+function Prompt.extract_class(_99)
+  _99:refresh_rules()
+
+  --- @type _99.Prompt
+  local context = setmetatable({}, Prompt)
+  set_defaults(context, _99)
+  context.operation = "extract_class"
+  context.data = {
+    type = "extract_class",
+    response = "",
+    qfix_items = {},
+  }
+  context.logger:debug("99 Request", "method", "extract_class")
+
+  return context
 end
 
 --- @param _99 _99.State
@@ -269,6 +294,7 @@ local allowed_context_types = {
   "search",
   "tutorial",
   "vibe",
+  "extract_class",
 }
 --- @return boolean
 function Prompt:valid()
@@ -367,10 +393,21 @@ end
 --- @return _99.Search.Result[]
 function Prompt:qfix_data()
   assert(
-    self.data.type == "search" or self.data.type == "vibe",
-    "data type is not search or vibe: " .. self.data.type
+    self.data.type == "search"
+      or self.data.type == "vibe"
+      or self.data.type == "extract_class",
+    "data type is not search, vibe or extract_class: " .. self.data.type
   )
   return self.data.qfix_items
+end
+
+--- @return _99.Prompt.Data.ExtractClass
+function Prompt:extract_class_data()
+  assert(
+    self.data.type == "extract_class",
+    "you cannot get extract_class data if its not type extract_class"
+  )
+  return self.data --[[@as _99.Prompt.Data.ExtractClass]]
 end
 
 function Prompt:stop()

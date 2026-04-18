@@ -179,6 +179,7 @@ Tracking.__config = {
     search = 1,
     tutorial = 3,
     visual = 0,
+    extract_class = 1,
   },
 }
 

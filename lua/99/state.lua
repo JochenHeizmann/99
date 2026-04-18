@@ -16,6 +16,7 @@ end
 --- @field ai_stdout_rows number
 --- @field display_errors boolean
 --- @field auto_add_skills boolean
+--- @field auto_import_marker string
 --- @field provider_override _99.Providers.BaseProvider | nil
 --- @field __view_log_idx number
 --- @field __tmp_dir string | nil
@@ -33,6 +34,7 @@ end
 --- @field provider_extra_args string[]
 --- @field rules _99.Agents.Rules
 --- @field tracking _99.State.Tracking
+--- @field auto_import_marker string
 --- @field __tmp_dir string | nil
 local State = {}
 State.__index = State
@@ -45,6 +47,7 @@ local function create()
     ai_stdout_rows = 3,
     display_errors = false,
     provider_override = nil,
+    auto_import_marker = "Imports by claude",
     tmp_dir = nil,
   }
 end
