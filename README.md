@@ -1,6 +1,58 @@
 # 99
 The AI client that Neovim deserves, built by those that still enjoy to code.
 
+## Quick Reference: Keybindings
+
+All the core functions you can bind. Drop these into your config and adjust the keymaps to your liking.
+
+```lua
+-- Vibe: agentic build/code generation. Give it a prompt and let it work.
+vim.keymap.set("n", "<leader>9b", function() _99.vibe() end)
+
+-- Search: searches your project with AI, results go to quickfix list.
+vim.keymap.set("n", "<leader>9s", function() _99.search() end)
+
+-- Visual: send your visual selection + prompt, replaces selection with result.
+vim.keymap.set("v", "<leader>9v", function() _99.visual() end)
+
+-- Tutorial: ask a question about your code and get an explanation in a split.
+vim.keymap.set("n", "<leader>9t", function() _99.tutorial() end)
+
+-- Extract class: reads the class under your cursor and implements all missing methods/functions.
+vim.keymap.set("n", "<leader>9e", function() _99.extract_class() end)
+
+-- Open: opens a picker of your previous requests so you can view their results again.
+vim.keymap.set("n", "<leader>9o", function() _99.open() end)
+
+-- View logs: opens the log viewer for the most recent requests. Useful for debugging.
+vim.keymap.set("n", "<leader>9l", function() _99.view_logs() end)
+
+-- Cancel all: kills every in-flight request and discards their results.
+vim.keymap.set("n", "<leader>9x", function() _99.stop_all_requests() end)
+
+-- Clear history: wipes all previous search/visual/vibe request history.
+vim.keymap.set("n", "<leader>9c", function() _99.clear_previous_requests() end)
+
+-- Select model: switch AI model on the fly (requires telescope or fzf-lua).
+vim.keymap.set("n", "<leader>9m", function()
+  require("99.extensions.telescope").select_model()
+  -- or: require("99.extensions.fzf_lua").select_model()
+end)
+```
+
+| Function | What it does |
+|---|---|
+| `_99.vibe()` | Agentic build — give it a task and it codes autonomously |
+| `_99.search()` | AI-powered project search, results in quickfix |
+| `_99.visual()` | Sends visual selection + prompt, replaces selection with AI output |
+| `_99.tutorial()` | Ask a question about code, get an explanation in a split window |
+| `_99.extract_class()` | Reads the class at cursor, implements all missing methods |
+| `_99.open()` | Pick and re-open results from a previous request |
+| `_99.view_logs()` | View logs from recent requests |
+| `_99.stop_all_requests()` | Kill all in-flight requests |
+| `_99.clear_previous_requests()` | Clear all saved request history |
+| `select_model()` | Switch AI model via telescope/fzf picker |
+
 ## IF YOU ARE HERE FROM [THE YT VIDEO](https://www.youtube.com/watch?v=ws9zR-UzwTE)
 So many things have changed.  So please be careful!
 
